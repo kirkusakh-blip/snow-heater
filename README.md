@@ -19,9 +19,10 @@
 
 ## The problem
 
-Every commercial snow-melt controller on the market works the same way: a moisture
-sensor in the slab sees snow, and *then* the heating turns on. By that moment the
-steps are already covered, the porch is already icy and someone has already slipped.
+Every commercial snow-melt controller works the same way: a surface moisture sensor
+(and/or a temperature sensor in the slab) detects snow, and *then* the heating turns
+on. By that moment the steps are already covered, the porch is already icy and
+someone has already slipped.
 
 This project turns the order around. It reads a **weather forecast**, decides that
 snow is coming, and switches the heating on **an hour in advance**. Then it keeps the
