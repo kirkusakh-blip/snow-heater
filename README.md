@@ -79,7 +79,7 @@ fallback.
 ## Features
 
 - ❄️ **Forecast-driven pre-heating** — configurable lead time (default 60 min)
-- 🔥 **Tail heating** — keeps warming after the snow stops (default 3 h, up to 6 h
+- 🔥 **Tail heating** — keeps warming after the snow stops (default 1 h, up to 6 h
   in transitional weather)
 - 🧠 **Cool-drop rule** — if the temperature drops 3 °C after the snow, the tail is
   extended (ice forms in that window)
@@ -123,13 +123,13 @@ coordinates, lead/tail times, temperature thresholds, device list.
   Now: -0.1 °C   precip 0.3 mm   snow 0.21 cm
   State: SNOWING  snow until 14:00
 
-  device       relay  mode     temp
-  Steps        ON     manual   -1.2 °C
-  Porch        ON     manual    2.1 °C
-  Terrace      ON     manual    1.8 °C
+  device       relay  mode     sensor   surface
+  Steps        ON     manual   -1.2      2.4 °C
+  Porch        ON     manual    2.1      1.9 °C
+  Terrace      ON     manual    1.8      1.8 °C
 
   Next snow: 25.11 09:00 → 14:00
-  Heat:      25.11 08:00 → 25.11 17:00
+  Heat:      25.11 08:00 → 25.11 15:00
 
   Timeline 24 h   . idle   * snow   # heating
    #####......#############
@@ -220,7 +220,6 @@ gaps between them stay at 1–3 °C.
 | ![Steps thermal](images/thermal-steps-heating.png) | ![Porch thermal](images/thermal-porch-heating.png) |
 
 Full write-up, methodology and caveats: **[docs/thermal.md](docs/thermal.md)**.
-> The diagram above is [images/architecture.svg](images/architecture.svg).
 
 ## Repository layout
 
@@ -242,9 +241,9 @@ images/                    diagrams, photos, thermal images
   is needed.
 - Snow can be forecast but land 30 km away. The script uses one point; if your area
   is very heterogeneous, add a local sensor as a second trigger.
-- Tuya devices occasionally hang and need a power cycle. The script logs unreachable
-  devices but cannot reboot them — a smart breaker in front of the thermostat solves
-  that (and is the next planned feature).
+- Tuya devices occasionally hang and need a power cycle. If you have a Tuya breaker
+  in front of the thermostats, set `CONFIG["breaker"]` and the script will power-cycle
+  them automatically after three failed cycles.
 
 ## License
 
