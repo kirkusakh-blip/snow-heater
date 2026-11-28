@@ -1,0 +1,8 @@
+{
+  "_comment": "k = how much colder the surface is than the screed sensor, per degree of (sensor - air). Refine with thermal camera measurements. Keys MUST match the 'name' fields in CONFIG['devices'].",
+  "_formula": "T_surface = T_sensor - k * (T_sensor - T_air)",
+  "_source": "thermal measurements 2026-11-28, air -2.6 C, relays on",
+  "Steps": 0.25,
+  "Porch": 0.11,
+  "Terrace": 0.0
+}

@@ -1,0 +1,26 @@
+# Никогда не выкладывайте свои ключи и личные данные
+devices.json
+config.json
+*.local.json
+
+# Журналы и состояние
+*.log
+*.csv
+snow_heater.json
+heater_state.json
+heater_log.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Редакторы и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+calibration.json
